@@ -1,0 +1,26 @@
+{
+  "name": "typewise-qa",
+  "version": "1.0.0",
+  "description": "QA automation for the Typewise AI Response & Human-Handoff workflow",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:handoff": "playwright test tests/e2e/handoff.spec.ts",
+    "test:grounding": "playwright test tests/e2e/grounding.spec.ts",
+    "test:consistency": "playwright test tests/e2e/consistency.spec.ts",
+    "report": "playwright show-report",
+    "auth": "playwright test tests/global-setup.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^22.20.0",
+    "dotenv": "^16.4.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0"
+  }
+}

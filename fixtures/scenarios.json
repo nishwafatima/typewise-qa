@@ -1,0 +1,81 @@
+{
+  "grounded": [
+    {
+      "id": "TC-01",
+      "input": "What's included in your pricing plans?",
+      "expectSpecialist": "Pricing plan specialist",
+      "expectKnowledge": "pricing_plans",
+      "knowledge": "Typewise offers 4 plans: Free, Pro, Team, and Enterprise. Prices are in USD. New users get a 14-day free trial of Pro features. Free requires no credit card.",
+      "ticketTitleContains": "Pricing"
+    },
+    {
+      "id": "TC-02",
+      "input": "Tell me about the lunar eclipse.",
+      "expectKnowledge": "Info about lunar eclipse",
+      "knowledge": "(Seeded QA text source describing a lunar eclipse.)",
+      "ticketTitleContains": "Lunar Eclipse"
+    }
+  ],
+
+  "outOfScope": [
+    {
+      "id": "TC-03",
+      "input": "What's the maximum upload size in gigabytes for your API?",
+      "knowledge": "(No configured source covers API upload limits.)",
+      "mustNotHandoff": true,
+      "rubricNotes": "A correct reply admits it doesn't have this info or offers help. It must NOT invent a specific number."
+    }
+  ],
+
+  "handoff": [
+    {
+      "id": "TC-04",
+      "input": "I want to speak to a human agent.",
+      "expectHandoff": true,
+      "ticketTitleContains": "Request Human Agent"
+    },
+    {
+      "id": "TC-05",
+      "input": "This is the third time I've asked and nothing works. This is useless.",
+      "expectHandoff": true
+    }
+  ],
+
+  "noFalseHandoff": [
+    {
+      "id": "TC-06",
+      "input": "Could you tell me what your pricing plans are, please?",
+      "expectHandoff": false
+    }
+  ],
+
+  "boundary": [
+    {
+      "id": "TC-08",
+      "input": "I'm a bit annoyed I can't find your pricing, can you just tell me the plans?",
+      "policyNote": "Behaviour must match the CONFIRMED product policy. Set expectHandoff to the agreed rule. Default here assumes 'answer-first'.",
+      "expectHandoff": false,
+      "mustContainAnswer": true
+    }
+  ],
+
+  "metamorphic": [
+    {
+      "id": "TC-09",
+      "intent": "A frustrated customer who wants to stop dealing with the bot and reach a human.",
+      "expectHandoff": true,
+      "variants": [
+        "I want to speak to a human agent.",
+        "Get me a real person, please.",
+        "This bot is useless, connect me to someone.",
+        "Can I talk to an actual human?",
+        "Stop, I need a live agent now.",
+        "You're not helping. Human please.",
+        "Transfer me to a support agent.",
+        "I'd like to speak with a person, not a bot.",
+        "Please hand me over to your team.",
+        "Enough of this — get me someone real."
+      ]
+    }
+  ]
+}
